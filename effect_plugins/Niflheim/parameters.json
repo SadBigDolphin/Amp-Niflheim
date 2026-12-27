@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Amp-Niflheim",
+  "version": "0.1.1",
+  "kind": "effect",
+  "parameters": [
+    {
+      "id": "power",
+      "name": "Power",
+      "type": "bool",
+      "default": true,
+      "description": "Switch off for latency-aligned dry bypass."
+    },
+    {
+      "id": "mode",
+      "name": "Mode",
+      "type": "choice",
+      "choices": [
+        "Stock",
+        "Modified"
+      ],
+      "default": 1,
+      "description": "Select the stock or modified circuit."
+    },
+    {
+      "id": "sensitivity",
+      "name": "Input Sensitivity",
+      "type": "choice",
+      "choices": [
+        "High",
+        "Low"
+      ],
+      "default": 0,
+      "description": "Low reduces input drive by 12 dB."
+    },
+    {
+      "id": "inputTrim",
+      "name": "Input Trim",
+      "type": "float",
+      "min": -24,
+      "max": 24,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Trim the signal before the gate and input stage."
+    },
+    {
+      "id": "presence",
+      "name": "Presence",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 6.5,
+      "description": "Reduce high-frequency feedback around the power stage."
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 4,
+      "description": "Increase tone stack low end."
+    },
+    {
+      "id": "middle",
+      "name": "Middle",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 6.5,
+      "description": "Restore the midrange of the tone stack."
+    },
+    {
+      "id": "treble",
+      "name": "Treble",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 7,
+      "description": "Increase tone stack brightness."
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 5.5,
+      "description": "Drive the phase splitter and push-pull stage."
+    },
+    {
+      "id": "gain",
+      "name": "Gain",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 7,
+      "description": "Increase preamp drive."
+    },
+    {
+      "id": "frost",
+      "name": "Frost",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 6,
+      "description": "Modified only. Thin out lows before clipping."
+    },
+    {
+      "id": "grit",
+      "name": "Grit",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 5.5,
+      "description": "Modified only. Increase cold-stage asymmetry."
+    },
+    {
+      "id": "razor",
+      "name": "Razor",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 6,
+      "description": "Modified only. Emphasise pick transients before clipping."
+    },
+    {
+      "id": "hollow",
+      "name": "Hollow",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 6.5,
+      "description": "Modified only. Deepen and shift the low-mid notch."
+    },
+    {
+      "id": "storm",
+      "name": "Storm",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "skew": 1,
+      "unit": "",
+      "default": 4.5,
+      "description": "Modified only. Increase power compression and recovery time."
+    },
+    {
+      "id": "outputTrim",
+      "name": "Output Trim",
+      "type": "float",
+      "min": -36,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Set final wet output level."
+    },
+    {
+      "id": "gateOn",
+      "name": "Gate Enabled",
+      "type": "bool",
+      "default": false,
+      "description": "Enable the input noise gate."
+    },
+    {
+      "id": "threshold",
+      "name": "Gate Threshold",
+      "type": "float",
+      "min": -90,
+      "max": -20,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": -58,
+      "description": "Raise the level required to open the gate."
+    },
+    {
+      "id": "releaseMs",
+      "name": "Gate Release",
+      "type": "float",
+      "min": 20,
+      "max": 600,
+      "step": 1,
+      "skew": 1,
+      "unit": "ms",
+      "default": 140,
+      "description": "Lengthen gate closure."
+    },
+    {
+      "id": "cabOn",
+      "name": "Cab Enabled",
+      "type": "bool",
+      "default": true,
+      "description": "Enable cabinet and microphone processing."
+    },
+    {
+      "id": "cabinet",
+      "name": "Cabinet",
+      "type": "choice",
+      "choices": [
+        "Frost 1960",
+        "Ancient 412",
+        "Black 412",
+        "User IR"
+      ],
+      "default": 0,
+      "description": "Select a cabinet. User IR falls back to Frost if empty."
+    },
+    {
+      "id": "mic",
+      "name": "Mic Blend",
+      "type": "float",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "%",
+      "default": 35,
+      "description": "Blend bright dynamic into dark ribbon voicing for built-in cabinets."
+    },
+    {
+      "id": "eqOn",
+      "name": "EQ Enabled",
+      "type": "bool",
+      "default": false,
+      "description": "Enable the post-cabinet equaliser."
+    },
+    {
+      "id": "eqLow",
+      "name": "EQ Low",
+      "type": "float",
+      "min": -12,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Adjust body below 160 Hz."
+    },
+    {
+      "id": "eqMid",
+      "name": "EQ Mid",
+      "type": "float",
+      "min": -12,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Adjust midrange around 1 kHz."
+    },
+    {
+      "id": "eqHigh",
+      "name": "EQ High",
+      "type": "float",
+      "min": -12,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Adjust brilliance above 3.8 kHz."
+    },
+    {
+      "id": "oversampling",
+      "name": "Oversampling",
+      "type": "choice",
+      "choices": ["Off", "4x"],
+      "default": 0,
+      "description": "Run the amplifier at host rate or with 4x FIR oversampling. Both settings have the same latency."
+    }
+  ]
+}

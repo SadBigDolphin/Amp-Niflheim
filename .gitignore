@@ -1,0 +1,8 @@
+/build/
+/JUCE/
+/.vs/
+/CMakeUserPresets.json
+.DS_Store
+*.zip
+*.pdb
+*.user
